@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokjawas Madrasah Kabupaten Jember</title>
+  <meta name="description" content="Portal resmi Kelompok Kerja Pengawas Madrasah Kabupaten Jember — Pusat layanan supervisi, pendampingan, dan sistem informasi madrasah.">
+  <meta name="theme-color" content="#0d3b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #0d3b2e;
+      --primary-light: #1a5c48;
+      --gold: #c4962c;
+      --gold-light: #e8c758;
+      --bg: #f7f5f0;
+      --white: #ffffff;
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --border: #e0dcd0;
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+      --card-hover: 0 8px 30px rgba(0,0,0,0.12);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Navbar ──────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13, 59, 46, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s;
+    }
+    .navbar-inner {
+      max-width: 1200px; margin: 0 auto;
+      padding: 0 24px; height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--white); text-decoration: none;
+      font-weight: 700; font-size: 1.05rem;
+    }
+    .nav-brand .logo-icon {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--primary); font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.9rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+    /* ─── Hero ────────────────────────────── */
+    .hero {
+      padding: 120px 24px 80px;
+      text-align: center;
+      background: linear-gradient(160deg, var(--primary) 0%, #0a2a20 40%, #0d3b2e 100%);
+      color: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(196, 150, 44, 0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em;
+      color: var(--gold-light);
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,0.75);
+      max-width: 600px; margin: 0 auto 32px;
+    }
+    .hero-stats {
+      display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num { font-size: 2rem; font-weight: 800; color: var(--gold-light); }
+    .hero-stat .lbl { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+
+    /* ─── Sections ─────────────────────────── */
+    .section {
+      max-width: 1200px; margin: 0 auto; padding: 64px 24px;
+    }
+    .section-title {
+      text-align: center; margin-bottom: 48px;
+    }
+    .section-title h2 {
+      font-size: 1.6rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .section-title p { color: var(--text-muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto; }
+    .section-title .divider {
+      width: 48px; height: 3px; background: var(--gold);
+      margin: 12px auto 0; border-radius: 2px;
+    }
+
+    /* ─── Profile Card ─────────────────────── */
+    .profile-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 32px;
+      display: flex; gap: 32px; align-items: center;
+      flex-wrap: wrap;
+    }
+    .profile-avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; color: var(--gold-light); flex-shrink: 0;
+    }
+    .profile-text h3 { font-size: 1.2rem; color: var(--primary); margin-bottom: 4px; }
+    .profile-text .role { color: var(--gold); font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }
+    .profile-text p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ─── App Cards Grid ───────────────────── */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .app-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 28px;
+      transition: all 0.3s;
+      display: flex; flex-direction: column;
+      border: 1px solid var(--border);
+      text-decoration: none; color: inherit;
+    }
+    .app-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-hover);
+      border-color: var(--gold);
+    }
+    .app-card .card-icon {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 16px;
+    }
+    .app-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .app-card .card-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; flex: 1; }
+    .app-card .card-tag {
+      display: inline-block; margin-top: 14px;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 4px 12px; border-radius: 50px;
+      background: var(--bg); color: var(--primary);
+    }
+    .app-card .card-link {
+      margin-top: 12px; font-size: 0.85rem; font-weight: 600;
+      color: var(--primary-light);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .app-card .card-link::after { content: '→'; transition: transform 0.2s; }
+    .app-card:hover .card-link::after { transform: translateX(3px); }
+
+    /* icon colors */
+    .ic-kbc { background: #eef2ff; color: #4f46e5; }
+    .ic-zi  { background: #fef3c7; color: #d97706; }
+    .ic-qr  { background: #d1fae5; color: #059669; }
+    .ic-rhk { background: #fce7f3; color: #db2777; }
+    .ic-edm { background: #e0e7ff; color: #4f46e5; }
+
+    /* ─── Contact ──────────────────────────── */
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .contact-item {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      padding: 24px; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .contact-item .ci-icon {
+      font-size: 1.5rem; margin-bottom: 8px;
+    }
+    .contact-item h4 { font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+    .contact-item p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* ─── Footer ───────────────────────────── */
+    .footer {
+      background: var(--primary); color: rgba(255,255,255,0.7);
+      padding: 40px 24px; text-align: center;
+      font-size: 0.85rem;
+    }
+    .footer strong { color: var(--gold-light); }
+    .footer .footer-links { margin: 12px 0; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .footer .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .footer .footer-links a:hover { color: var(--gold-light); }
+
+    /* ─── Mobile ───────────────────────────── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--primary); padding: 16px 24px; gap: 12px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+      .hero { padding: 100px 20px 60px; }
+      .hero-stats { gap: 24px; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .profile-card { flex-direction: column; text-align: center; }
+      .section { padding: 48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── Navbar ──────────────────────────────────────── -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-brand">
+      <div class="logo-icon">PJ</div>
+      Pokjawas Jember
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#aplikasi">Aplikasi</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ─── Hero ────────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-badge">✦ Portal Resmi Pokjawas Madrasah</div>
+  <h1>Kelompok Kerja Pengawas<br>Madrasah <span>Kabupaten Jember</span></h1>
+  <p>Pusat layanan supervisi akademik, pendampingan Kurikulum Merdeka, sistem informasi, dan inovasi digital untuk madrasah binaan di Kabupaten Jember.</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">6</div>
+      <div class="lbl">Aplikasi Digital</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">4</div>
+      <div class="lbl">KKMA Binaan</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">100+</div>
+      <div class="lbl">Madrasah</div>
+    </div>
+  </div>
+</header>
+
+<!-- ─── Profil ──────────────────────────────────────── -->
+<section class="section" id="profil">
+  <div class="section-title">
+    <h2>Profil Pokjawas</h2>
+    <div class="divider"></div>
+    <p>Mengenal lebih dekat Kelompok Kerja Pengawas Madrasah Kabupaten Jember</p>
+  </div>
+  <div class="profile-card">
+    <div class="profile-avatar">🕌</div>
+    <div class="profile-text">
+      <h3>SUBARIYANTO, S.Pd, M.Pd.I</h3>
+      <div class="role">Ketua Pokjawas Madrasah Kabupaten Jember</div>
+      <p>
+        Kelompok Kerja Pengawas (Pokjawas) Madrasah Kabupaten Jember adalah wadah profesional pengawas madrasah di bawah naungan Kantor Kementerian Agama Kabupaten Jember. Kami bertugas melaksanakan supervisi akademik dan manajerial, pendampingan implementasi Kurikulum Merdeka berbasis Cinta (KBC), penilaian kinerja guru dan kepala madrasah, serta fasilitasi pengembangan mutu madrasah di wilayah Kabupaten Jember.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Aplikasi ────────────────────────────────────── -->
+<section class="section" id="aplikasi" style="background: var(--white);">
+  <div class="section-title">
+    <h2>Layanan Aplikasi</h2>
+    <div class="divider"></div>
+    <p>Akses sistem informasi dan layanan digital Pokjawas Jember</p>
+  </div>
+  <div class="apps-grid">
+
+    <!-- KBC Pendampingan -->
+    <a href="https://subariyanto.github.io/kbc-pendampingan-piloting2/" class="app-card" target="_blank" rel="noopener">
+      <div class="card-icon ic-kbc">📋</div>
+      <h3>Pendampingan KBC</h3>
+      <p class="card-desc">Sistem pendampingan implementasi Kurikulum Berbasis Cinta (KBC) untuk madrasah piloting. Mencakup diagnosis, perencanaan, jurnal, eviden, observasi, dan laporan lengkap.</p>
+      <span class="card-tag">kbc.pokjawasjember.com</span>
+      <span class="card-link">Buka Aplikasi</span>
+    </a>
+
+    <!-- SiPANDU ZI -->
+    <a href="https://subariyanto.github.io/si-pandu-zi-madrasah/" class="app-card" target="_blank" rel="noopener">
+      <div class="card-icon ic-zi">🏛️</div>
+      <h3>SiPANDU ZI</h3>
+      <p class="card-desc">Sistem Pendampingan dan Audit Zona Integritas menuju Wilayah Bebas Korupsi (WBK) dan Wilayah Birokrasi Bersih Melayani (WBBM) untuk madrasah.</p>
+      <span class="card-tag">sipanduzi.pokjawasjember.com</span>
+      <span class="card-link">Buka Aplikasi</span>
+    </a>
+
+    <!-- Presensi QR -->
+    <a href="https://subariyanto.github.io/madrasah-hadir-digital/" class="app-card" target="_blank" rel="noopener">
+      <div class="card-icon ic-qr">📱</div>
+      <h3>Presensi QR</h3>
+      <p class="card-desc">Sistem presensi digital berbasis QR Code untuk siswa dan guru madrasah. Dilengkapi dashboard, rekap, cetak kartu QR, dan notifikasi WhatsApp ke orang tua.</p>
+      <span class="card-tag">presensi.pokjawasjember.com</span>
+      <span class="card-link">Buka Aplikasi</span>
+    </a>
+
+    <!-- e-RHK -->
+    <a href="https://subariyanto.github.io/e-rhk-pengawas-2026/" class="app-card" target="_blank" rel="noopener">
+      <div class="card-icon ic-rhk">📊</div>
+      <h3>e-RHK Pengawas</h3>
+      <p class="card-desc">Sistem manajemen Rencana Hasil Kerja (RHK) dan eviden pengawas madrasah. Generate otomatis 19+ jenis dokumen laporan kepengawasan.</p>
+      <span class="card-tag">erhk.pokjawasjember.com</span>
+      <span class="card-link">Buka Aplikasi</span>
+    </a>
+
+    <!-- EDM-RKM -->
+    <a href="https://subariyanto.github.io/si-edm-rkm-madrasah/" class="app-card" target="_blank" rel="noopener">
+      <div class="card-icon ic-edm">📐</div>
+      <h3>EDM-RKM</h3>
+      <p class="card-desc">Sistem Evaluasi Diri Madrasah (EDM) dan Rencana Kerja Madrasah (RKM) untuk perencanaan strategis peningkatan mutu madrasah berbasis data.</p>
+      <span class="card-tag">edmrkm.pokjawasjember.com</span>
+      <span class="card-link">Buka Aplikasi</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ─── Kontak ──────────────────────────────────────── -->
+<section class="section" id="kontak">
+  <div class="section-title">
+    <h2>Kontak Kami</h2>
+    <div class="divider"></div>
+    <p>Hubungi Pokjawas Madrasah Kabupaten Jember</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="ci-icon">📍</div>
+      <h4>Alamat</h4>
+      <p>Kantor Kementerian Agama Kabupaten Jember<br>Jl. Kartini No. 14, Jember</p>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">📞</div>
+      <h4>Telepon / WA</h4>
+      <p>0823 3064 7698</p>
+    </div>
+    <div class="contact-item">
+      <div class="ci-icon">✉️</div>
+      <h4>Email</h4>
+      <p>subariyantoss05@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Footer ──────────────────────────────────────── -->
+<footer class="footer">
+  <p>&copy; 2026 <strong>Pokjawas Madrasah Kabupaten Jember</strong></p>
+  <div class="footer-links">
+    <a href="#profil">Profil</a>
+    <a href="#aplikasi">Aplikasi</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+  <p style="margin-top: 8px; font-size: 0.75rem; opacity: 0.5;">
+    Dibangun oleh Subariyanto, S.Pd, M.Pd.I — Ketua Pokjawas Madrasah Kab. Jember
+  </p>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  document.getElementById('navToggle').addEventListener('click', function() {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+  // Close nav on link click (mobile)
+  document.querySelectorAll('#navLinks a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
